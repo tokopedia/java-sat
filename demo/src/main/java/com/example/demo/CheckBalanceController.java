@@ -1,8 +1,7 @@
 package com.example.demo;
 
-import com.tokopedia.digitalb2bclient.DigitalB2BClientImpl;
-import com.tokopedia.digitalb2bclient.config.Config;
-import com.tokopedia.digitalb2bclient.entity.CheckBalanceResponse;
+import com.sat.digitalb2bclient.DigitalB2BClientImpl;
+import com.sat.digitalb2bclient.entity.CheckBalanceResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 

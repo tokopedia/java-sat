@@ -39,39 +39,40 @@ apps. We recommend starting from testing apps.
 
 
 #### Install Library
-Since this SDK still on development stage, you can install the library by using this command.
-```shell
-go get github.com/tokopedia/digital-b2b-client-library/go-sat@master
+#### Maven
+If you're using Maven as the build tools for your project, please add the following dependency to your project's build definition (pom.xml): Maven:
+```xml
+<dependency>
+    <groupId>com.sat</groupId>
+    <artifactId>digitalb2bclient</artifactId>
+    <version>1.0.0</version>
+</dependency>
+```
+### Gradle
+Gradle: If you're using Gradle as the build tools for your project, please add jcenter repository to your build script then add the following dependency to your project's build definition (build.gradle):
+```Gradle
+dependencies {
+    implementation 'com.sat:digitalb2bclient:1.0.0'
+}
 ```
 
 
 #### Init SDK
-Our SDK relies on OkHttp for the http client, below basic implementation to use the SDK.
+Initialize the SDK instance
 ```java
-import com.tokopedia.digitalb2bclient.httpclient.APIHttpClient;
-import com.tokopedia.digitalb2bclient.config.Config;
+import com.sat.digitalb2bclient.DigitalB2BClientImpl;
+import com.sat.digitalb2bclient.config.Config;
 
 // other code...
 
-Config config = Config.builder().build();
-OkHttpClient httpClient = APIHttpClient.buildHttpClient(config);
-```
-#### Auth
-Create the instance for authentication process, this instance will be used in all methods.
-TokenURL: `https://accounts.tokopedia.com/token?grant_type=client_credentials` the same for testing and production environment.
-ClientID: client_id from the developer console, the value is different between testing and production.
-ClientSecret: client_secret from the developer console, the value is different between testing and production.
-```java
-import com.tokopedia.auth.Auth;
-
-// other code...
-
-Auth auth = new Auth(
-"https://accounts.tokopedia.com/token?grant_type=client_credentials",
-"client-id",
-"client-secret",
-httpClient);
-
+Config config = Config.builder()
+        .setClientID("your client_id")
+        .setClientSecret("your client secret")
+        .setPrivateKey("your private key")
+        .setSATPublicKey("SAT's public key")
+        .setIsProduction(false) // true for production or real environment.
+        .build();
+DigitalB2BClientImpl SATClient = new DigitalB2BClientImpl(config);
 ```
 
 #### Check Balance
@@ -79,58 +80,48 @@ Ignore if the agreement is settlement.
 Account method used to check current your account balance.
 This will help you to monitor your account balance.
 You can utilize this function to prevent it from insufficient balance.
-```go
-resAccount, err := cln.Account(ctx)
+```java
+CheckBalanceResponse balance = SATClient.getBalance();
+long currentBalance= balance.getData().getAttributes().getsaldo();
 ```
 
 #### Inquiry
 Inquiry method mostly used to check a user bill for a product inquiry type
-```go
-resInq, err := i.client.Inquiry(ctx, &sat.InquiryRequest{
-    ProductCode:  "pln-prepaid-token-50k-sat",
-    ClientNumber: "102111106111",
-})
+```java
+InquiryRequest req = new InquiryRequest(
+        "telkom-indihome",
+        "02182221111",
+        null,
+        "downline-key");
+InquiryResponse inquiryResponse = SATClient.doInquiry(req);
 ```
 
 #### Checkout
 Checkout allows your system to post the order to SAT server. It means the order will be processed, and your balance will be deducted.
 The process will be asynchronous, so you required to implement Check Status to get the final order status.
-```go
-resOrder, err := i.client.Checkout(ctx, &sat.OrderRequest{
-    ProductCode:  "pln-prepaid-token-100k",
-    ClientNumber: "102111106111",
-    RequestID:    "request_id_unique_identifier",
-})
+```java
+CheckOutRequest req = new CheckOutRequest(
+				"your unique identifier",
+				"pln-postpaid",
+				"2121212",
+				12500,
+				null,
+				"downline-key");
+
+CheckOutResponse checkOutResponse = SATClient.doCheckOut(req);
 ```
 
 #### Check Status
 Check Status will return the current order status and the detail order information. Please follow our API Doc to handle each error code.
 
-```go
-resOrderDetail, err := i.client.CheckStatus(ctx, "request_id_unique_identifier")
+```java
+CheckStatusResponse checkStatusResponse = SATClient.doCheckStatus("your unique identifier");
 ```
-
-##### Handle Error Code From Order Status Failed
-Order Status "Failed" always exposes error code. You can refer to our **API Documentation Section 4.8 Error Response** to handle each error code.
-Below snipped code is the example of how you can handle the error code.
-```go
-if resOrderDetail != nil && resOrderDetail.Status == "Failed" {
-    switch resOrderDetail.ErrorCode {
-    case "S00":
-        // do something
-    case "P00":
-        // do something
-    case "U00":
-        // do something
-    }
-}
-```
-
 
 #### List Product
 List product will return all products that are available or specific product when you pass the product code on the parameter.
-```go
-resProductList, err := i.client.ListProduct(ctx, "pln-prepaid-token-50k-sat")
+```java
+ProductListResponse productListResponse =  SATClient.getProductList();
 ```
 
 
@@ -138,73 +129,28 @@ resProductList, err := i.client.ListProduct(ctx, "pln-prepaid-token-50k-sat")
 Client need to expose the Webhook using HTTP Server and implement the Handler using Callback interface.
 Callback will help you to get the final status order real time based on the event via triggered from webhook.
 
-```go
-package main
+```java
+CallbackRequest req = new CallbackRequest(
+        "S/WR8OzQbfXluxHwbArPsE23alHRDKAD78aUH1uLP+hIz716QQ0l4y5iya3W/A9/V3IM2GXf5SZlr6vOijGQJgr2jjLeU6B94ZnZVPIKbeehmvR/oog4rnNrFHpgRxA9B/gMeZz6jaJLXNGPR3CsUOg3pxu+fbcTfeuAwBL+8obMhj/xphIZ1j8O79eCxrndkWTRkIeZnUHiSb/MXo118f+U4kjCmOV1azZ0osU+C+HKNACGc6O4jBnGKyTjCKQ4xd2SuEM5A3nfBg+aV7A2prYm14FUJBPsEoeLXWgi4eacWXkXNDZRa+GFjYkB1OZLQNUWL+zLsCecQQXmo4bDZg==",
+        "{\"data\":{\"type\":\"order\",\"id\":\"test001\",\"attributes\":{\"admin_fee\":0,\"client_name\":\"\",\"client_number\":\"089911311111\",\"error_code\":\"\",\"error_detail\":\"\",\"fields\":null,\"fulfilled_at\":\"2022-07-08T07:37:43Z\",\"fulfillment_result\":[{\"name\":\"Nomor\",\"value\":\"089911311111\"},{\"name\":\"Serial Number\",\"value\":\"TKXL0305956073\"},{\"name\":\"Harga\",\"value\":\"Rp 14.930\"}],\"partner_fee\":0,\"product_code\":\"15k-xl\",\"sales_price\":14930,\"serial_number\":\"TKXL0305956073\",\"status\":\"Success\",\"voucher_code\":\"\"}}}\n");
 
-import (
-	"context"
-	"fmt"
-
-	"github.com/tokopedia/digital-b2b-client-library/go-sat"
-)
-
-type callbackExample struct{}
-
-func (c *callbackExample) Do(ctx context.Context, request *sat.OrderDetail) error {
-	fmt.Println("CALLBACK Payload: ", request)
-	// Do something
-	return nil
-}
+CallbackResponse callbackResponse = SATClient.getCallback(req);
 ```
 
-### Handle Error
-This SDK applied standard error payload that always provides error code, error detail, and http status.
-Detail error handling each error code will be mentioned in our **API Documentation Section 4.8 Error Response**.
-```go
-var errR sat.APIResponseError
-ok = errors.As(err, &errR)
-if ok {
-    fmt.Println("error: ", errR.Error())
-    // handle the error
-    // read the documentation
-    switch errR.Code() {
-    case "S00":
-        // do something
-    case "P00":
-        // do something
-    case "U00":
-        // do something
-    }
+#### Handle Error Code From Order Status Failed
+Order Status "Failed" always exposes error code. You can refer to our **API Documentation Section 4.8 Error Response** to handle each error code.
+Below snipped code is the example of how you can handle the error code.
+```java
+CheckStatusResponse checkStatusResponse = SATClient.doCheckStatus("your unique identifier");
+if (checkStatusResponse.getErrors().length > 0){
+    String errorCode = checkOutResponse.getErrors()[0].getCode();
+    String errorDetail = checkOutResponse.getErrors()[0].getDetail();
+    String errorStatus = checkOutResponse.getErrors()[0].getStatus();
 }
-
-```
-Internal error is an error coming from non sat server, example: firewall, proxy, client http, etc.
-You can parse the http response by yourself and handle it based on your need.
-Most of the time you only need to use the http statusCode and handle it.
-
-```go
-var errR sat.APIInternalError
-ok = errors.As(err, &errR)
-if ok {
-    fmt.Println("error: ", errR.Error())
-    // handle the error
-    // read the documentation
-    httpResp := errR.Response()
-    // Do something with raw http response 
-    switch httpResp.StatusCode {
-    case 408:
-        // do something
-    case 403:
-        // do something
-    case 429:
-        // do something 
-    }
-}
-
 ```
 
 ### Full Example
-Please check on the example folder to see the full implementation for each method.
+Please check on the [demo folder](demo) to see the full implementation for each method.
 
 
 ### License

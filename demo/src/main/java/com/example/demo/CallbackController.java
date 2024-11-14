@@ -1,7 +1,7 @@
 package com.example.demo;
 
-import com.tokopedia.digitalb2bclient.entity.CallbackRequest;
-import com.tokopedia.digitalb2bclient.entity.CallbackResponse;
+import com.sat.digitalb2bclient.entity.CallbackRequest;
+import com.sat.digitalb2bclient.entity.CallbackResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 

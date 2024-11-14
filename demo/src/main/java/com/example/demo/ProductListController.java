@@ -1,12 +1,7 @@
 package com.example.demo;
 
-import com.tokopedia.auth.Auth;
-import com.tokopedia.digitalb2bclient.DigitalB2BClientImpl;
-import com.tokopedia.digitalb2bclient.entity.ProductListRequest;
-import com.tokopedia.digitalb2bclient.entity.ProductListResponse;
-import com.tokopedia.digitalb2bclient.httpclient.APIHttpClient;
-import com.tokopedia.digitalb2bclient.config.Config;
-import okhttp3.OkHttpClient;
+import com.sat.digitalb2bclient.DigitalB2BClientImpl;
+import com.sat.digitalb2bclient.entity.ProductListResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
