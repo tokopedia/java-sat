@@ -43,7 +43,7 @@ apps. We recommend starting from testing apps.
 If you're using Maven as the build tools for your project, please add the following dependency to your project's build definition (pom.xml): Maven:
 ```xml
 <dependency>
-    <groupId>com.sat</groupId>
+    <groupId>io.github.ptsat</groupId>
     <artifactId>digitalb2bclient</artifactId>
     <version>1.0.0</version>
 </dependency>
@@ -52,7 +52,7 @@ If you're using Maven as the build tools for your project, please add the follow
 Gradle: If you're using Gradle as the build tools for your project, please add jcenter repository to your build script then add the following dependency to your project's build definition (build.gradle):
 ```Gradle
 dependencies {
-    implementation 'com.sat:digitalb2bclient:1.0.0'
+    implementation 'io.github.ptsat:digitalb2bclient:1.0.0'
 }
 ```
 
@@ -61,7 +61,7 @@ dependencies {
 Initialize the SDK instance
 ```java
 import io.github.ptsat.digitalb2bclient.DigitalB2BClientImpl;
-import config.io.github.ptsat.digitalb2bclient.Config;
+import io.github.ptsat.digitalb2bclient.Config;
 
 // other code...
 

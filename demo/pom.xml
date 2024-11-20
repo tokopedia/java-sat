@@ -32,11 +32,9 @@
 <!--			<version>3.3.5</version>-->
 <!--		</dependency>-->
 		<dependency>
-			<groupId>com.sat</groupId>
+			<groupId>io.github.ptsat</groupId>
 			<artifactId>digitalb2bclient</artifactId>
 			<version>1.0.0</version>
-<!--			 <scope>system</scope>-->
-<!--			<systemPath>${project.basedir}/src/main/resources/digitalb2bclient-0.0.1-jar-with-dependencies.jar</systemPath>-->
 		</dependency>
 		<dependency>
 			<groupId>com.fasterxml.jackson.core</groupId>
