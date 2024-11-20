@@ -1,7 +1,7 @@
 package com.example.demo;
 
-import com.sat.digitalb2bclient.entity.CheckOutRequest;
-import com.sat.digitalb2bclient.entity.CheckOutResponse;
+import io.github.ptsat.digitalb2bclient.entity.CheckOutRequest;
+import io.github.ptsat.digitalb2bclient.entity.CheckOutResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 

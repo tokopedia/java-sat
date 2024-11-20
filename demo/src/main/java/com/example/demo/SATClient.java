@@ -1,7 +1,7 @@
 package com.example.demo;
 
-import com.sat.digitalb2bclient.DigitalB2BClientImpl;
-import com.sat.digitalb2bclient.config.Config;
+import io.github.ptsat.digitalb2bclient.DigitalB2BClientImpl;
+import io.github.ptsat.digitalb2bclient.config.Config;
 
 import java.io.BufferedReader;
 import java.io.FileReader;

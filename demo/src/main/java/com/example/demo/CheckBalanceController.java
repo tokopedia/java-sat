@@ -1,7 +1,7 @@
 package com.example.demo;
 
-import com.sat.digitalb2bclient.DigitalB2BClientImpl;
-import com.sat.digitalb2bclient.entity.CheckBalanceResponse;
+import io.github.ptsat.digitalb2bclient.DigitalB2BClientImpl;
+import io.github.ptsat.digitalb2bclient.entity.CheckBalanceResponse;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
