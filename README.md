@@ -60,8 +60,8 @@ dependencies {
 #### Init SDK
 Initialize the SDK instance
 ```java
-import com.sat.digitalb2bclient.DigitalB2BClientImpl;
-import com.sat.digitalb2bclient.config.Config;
+import io.github.ptsat.digitalb2bclient.DigitalB2BClientImpl;
+import config.io.github.ptsat.digitalb2bclient.Config;
 
 // other code...
 
