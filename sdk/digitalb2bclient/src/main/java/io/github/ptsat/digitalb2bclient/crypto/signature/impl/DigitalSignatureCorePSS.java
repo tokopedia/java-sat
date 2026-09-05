@@ -29,7 +29,7 @@ public class DigitalSignatureCorePSS implements DigitalSignatureCore {
      * 
      * @param privateKey is the private key that we will use to sign,
      * @param data       is the data that we will sign using the private key,
-     * @return string This return of the signature.
+     * @return string This returns the signature.
      */
     public String Sign(PrivateKey privateKey, String data) throws Exception {
 
@@ -59,7 +59,7 @@ public class DigitalSignatureCorePSS implements DigitalSignatureCore {
     }
 
     /**
-     * This method to be used to verify of a signature
+     * This method is to be used to verify a signature
      * 
      * @param publicKey is the public key that we will use to verify,
      * @param signature is a signature that we will verify,
@@ -90,7 +90,7 @@ public class DigitalSignatureCorePSS implements DigitalSignatureCore {
     }
 
     /**
-     * This method to be used to calculate PSS Salt Length based on public key
+     * This method is to be used to calculate PSS Salt Length based on public key
      * 
      * @param publicKey is the public key that we will use to get modulus,
      * @return Integer is the result of PSS Salt Length Auto.

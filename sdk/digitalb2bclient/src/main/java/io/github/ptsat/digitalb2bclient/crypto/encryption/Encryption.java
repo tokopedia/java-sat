@@ -57,7 +57,7 @@ public class Encryption {
     }
 
     /**
-     * This method to be used to encrypt key
+     * This method is to be used to encrypt key
      * @param key is the key which will be encrypted,
      * @return String is the result of encrypted key.
      */
@@ -79,7 +79,7 @@ public class Encryption {
     }
 
     /**
-     * This method to be used to decrypt Key
+     * This method is to be used to decrypt Key
      * @param key is the key which will be decrypted,
      * @return String is the result of decrypted key.
      */
@@ -102,7 +102,7 @@ public class Encryption {
     }
 
     /**
-     * This method to be used to encrypt payload
+     * This method is to be used to encrypt payload
      * @param payload is the payload which will be encrypted,
      * @param key which will be used to encrypt the payload,
      * @return String is the result of encrypted payload.
@@ -134,8 +134,8 @@ public class Encryption {
     }
 
     /**
-     * This method to be used to decrypt payload
-     * @param payload is the payload which will be decrypt,
+     * This method is to be used to decrypt payload
+     * @param payload is the payload which will be decrypted,
      * @param key which will be used to decrypt the payload,
      * @return String is the result of decrypted payload.
      */
@@ -164,9 +164,9 @@ public class Encryption {
     }
 
     /**
-     * This method to be used to encrypt payload and key
-     * @param payload is the payload which will be encrypt,
-     * @param key is the key which will be encrypt,
+     * This method is to be used to encrypt payload and key
+     * @param payload is the payload which will be encrypted,
+     * @param key is the key which will be encrypted,
      * @return CryptoResponse is the result of encrypted payload and key.
      */
     public CryptoResponse encrypt(String payload, String key) {
@@ -178,9 +178,9 @@ public class Encryption {
     }
 
     /**
-     * This method to be used to decrypt payload and key
-     * @param payload is the payload which will be decrypt,
-     * @param key is the key which will be decrypt,
+     * This method is to be used to decrypt payload and key
+     * @param payload is the payload which will be decrypted,
+     * @param key is the key which will be decrypted,
      * @return CryptoResponse is the result of decrypted payload and key.
      */
     public CryptoResponse decrypt(String payload, String key) {
