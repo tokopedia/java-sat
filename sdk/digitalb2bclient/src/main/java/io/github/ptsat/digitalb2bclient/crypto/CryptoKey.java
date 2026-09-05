@@ -25,7 +25,7 @@ public class CryptoKey {
     public static final String RSA_ALGORITHM = "RSA";
 
     /**
-     * This method to be used to get public key from pem file
+     * This method is to be used to get public key from pem file
      * 
      * @param filePath is the name of the pem file that contains the public key,
      * @return PublicKey is the result PublicKey object.
@@ -36,7 +36,7 @@ public class CryptoKey {
     }
 
     /**
-     * This method to be used to get private key from pem file
+     * This method is to be used to get private key from pem file
      * 
      * @param filePath is the name of the pem file that contains the private key,
      * @return PrivateKey is the result PrivateKey object.
@@ -47,7 +47,7 @@ public class CryptoKey {
     }
 
     /**
-     * This method to be used to get public key from string
+     * This method is to be used to get public key from string
      * 
      * @param publicKey is a string containing the public key,
      * @return PublicKey is the result PublicKey object.
@@ -72,7 +72,7 @@ public class CryptoKey {
     }
 
     /**
-     * This method to be used to get private key from string
+     * This method is to be used to get private key from string
      * 
      * @param privateKey is a string containing the private key,
      * @return PrivateKey is the result PrivateKey object.
@@ -101,7 +101,7 @@ public class CryptoKey {
     }
 
     /**
-     * This method to be used to get public key from private key
+     * This method is to be used to get public key from private key
      * 
      * @param privateKey is a string containing the private key,
      * @return PublicKey is the result PublicKey object.
@@ -121,7 +121,7 @@ public class CryptoKey {
     }
 
     /**
-     * This method to be used to get content from file
+     * This method is to be used to get content from file
      * 
      * @param fileName is the name of the file that we will get its content,
      * @return String is the contents of the file.
